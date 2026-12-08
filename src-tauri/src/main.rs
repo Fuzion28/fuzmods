@@ -50,6 +50,14 @@ const MODS: &[ModDef] = &[
         image: "preview.png",
         conflicts: &[],
     },
+    ModDef {
+        id: "nuked_house",
+        name: "Nuked House",
+        repo: "Fuzion28/nuked-house",
+        tagline: "A Survival map for Nuked limited to one house and its yard: Pack-a-Punch, Box, Arsenal, gobblegums and a garage trap all inside. Zombies > Survival > Nuked House.",
+        image: "preview.png",
+        conflicts: &[],
+    },
 ];
 
 #[derive(Default, Serialize, Deserialize)]

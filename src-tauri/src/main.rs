@@ -35,14 +35,6 @@ const MODS: &[ModDef] = &[
         conflicts: &["fuzmenu", "fuzspeedrun"], // fuzspeedrun: the old speedrun mod it replaces
     },
     ModDef {
-        id: "cne",
-        name: "CAUSE AND EFFECT",
-        repo: "Fuzion28/cause-and-effect",
-        tagline: "Port of LogisticalReaper's BO3 mod: every round a random cause is paired with a random effect.",
-        image: "preview.png",
-        conflicts: &[],
-    },
-    ModDef {
         id: "zmbots",
         name: "ZM Bots",
         repo: "Fuzion28/zmbots",

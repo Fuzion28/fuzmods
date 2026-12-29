@@ -82,7 +82,7 @@ const conflictsOf = (m) => state.mods.filter((o) => m.conflicts.includes(o.id) &
 
 // ---------- rendering ----------
 function renderList() {
-  $("mod-list").innerHTML = state.mods.map((m) => {
+  const item = (m) => {
     const r = state.releases[m.id];
     const s = status(m);
     const text = { missing: r && r.unavailable ? "Unavailable for now" : "Not installed", update: "Update available", ok: `Installed · ${esc(ver(m.installed || ""))}`, unknown: `Installed · ${esc(ver(m.installed || ""))}` }[s];
@@ -92,7 +92,12 @@ function renderList() {
       <span class="mod-icon">${icon}</span>
       <span class="mod-meta"><div class="mod-name">${esc(m.name)}</div><div class="mod-status"><span class="dot ${dot}"></span>${text}</div></span>
     </button>`;
-  }).join("");
+  };
+  const byFuzion = (m) => m.repo.startsWith("Fuzion28/");
+  const group = (title, mods) => `<div class="mod-group">${title}</div>${mods.map(item).join("")}`;
+  $("mod-list").innerHTML =
+    group("Mods by Fuzion", state.mods.filter(byFuzion)) +
+    group("Mods by Redouan B", state.mods.filter((m) => !byFuzion(m)));
 }
 
 function renderDetail() {

@@ -949,7 +949,7 @@ dependencies = [
 
 [[package]]
 name = "fuzmods"
-version = "1.6.2"
+version = "1.6.3"
 dependencies = [
  "futures",
  "hex",

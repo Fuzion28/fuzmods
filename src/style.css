@@ -218,6 +218,7 @@ code { font-family: "Cascadia Code", Consolas, monospace; font-size: .92em; back
 .notes li { margin: 3px 0; }
 .notes li::marker { color: var(--accent-2); }
 .notes p { margin: 6px 0; }
+.notes pre { margin: 8px 0; font: 12px/1.6 "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
 .notes b { color: var(--text); }
 .notes a { color: var(--accent-2); cursor: pointer; }
 .notes table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }

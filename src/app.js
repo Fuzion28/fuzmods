@@ -14,18 +14,22 @@ function inline(s) {
   return esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g, '<a data-url="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g, '<a data-url="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1"); // other links: keep the text only
 }
 
-// small markdown subset used in release notes and READMEs: headings, bullets, tables, paragraphs, bold, code, GitHub links
+// small markdown subset used in release notes and READMEs: headings, bullets, tables, paragraphs, bold, code, code blocks, GitHub links; HTML tags are dropped
 function markdown(md) {
-  let html = "", list = false, table = false;
-  for (const raw of md.replace(/\r/g, "").split("\n")) {
+  let html = "", list = false, table = false, pre = false;
+  for (const raw of md.replace(/\r/g, "").replace(/<\/?(p|img|br|sub|details|summary|b)\b[^>]*>/g, "").split("\n")) {
     const line = raw.trim();
+    const fence = line.startsWith("```");
+    if (pre && !fence) { html += esc(raw) + "\n"; continue; }
     const bullet = line.match(/^[-*]\s+(.*)/);
     const row = line.startsWith("|");
     if (!bullet && list) { html += "</ul>"; list = false; }
     if (!row && table) { html += "</table>"; table = false; }
+    if (fence) { pre = !pre; html += pre ? "<pre>" : "</pre>"; continue; }
     if (!line) continue;
     const h = line.match(/^#{1,6}\s+(.*)/);
     if (row) {
@@ -39,7 +43,7 @@ function markdown(md) {
     else if (bullet) { if (!list) { html += "<ul>"; list = true; } html += `<li>${inline(bullet[1])}</li>`; }
     else html += `<p>${inline(line)}</p>`;
   }
-  return html + (list ? "</ul>" : "") + (table ? "</table>" : "");
+  return html + (pre ? "</pre>" : "") + (list ? "</ul>" : "") + (table ? "</table>" : "");
 }
 
 const kb = (n) => (n > 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");

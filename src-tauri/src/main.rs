@@ -24,15 +24,15 @@ const MODS: &[ModDef] = &[
         repo: "Fuzion28/fuzmenu",
         tagline: "The all-in-one BO7 Zombies mod menu: god mode, weapons, Pack-a-Punch, perks, gobblegums, rounds, zombie spawns, game modes, Forge, boss fights and more.",
         image: "fuzmenu_logo.png",
-        conflicts: &["livesplit_bo7", "fuzspeedrun"], // FuzMenu already includes the speedrun timer
+        conflicts: &["redje_livesplit_bo7", "livesplit_bo7", "fuzspeedrun"], // FuzMenu already includes the speedrun timer
     },
     ModDef {
-        id: "livesplit_bo7",
+        id: "redje_livesplit_bo7",
         name: "Livesplit BO7",
-        repo: "Fuzion28/livesplit-bo7",
-        tagline: "By Redouan B & Fuzion28: in-game speedrun splitter and practice tool with splits for every map, PBs, PB ghost, practice menu, RNG patches and a LiveSplit link. Alpha.",
+        repo: "redouan789/Livesplit-BO7",
+        tagline: "By Redouan B: in-game speedrun timer with automatic splits on six maps, real time or game time records, a ghost, Rex Infernus Boss Rush and optional RNG patches for practice.",
         image: "preview.png",
-        conflicts: &["fuzmenu", "fuzspeedrun"], // fuzspeedrun: the old speedrun mod it replaces
+        conflicts: &["fuzmenu", "livesplit_bo7", "fuzspeedrun"], // the last two: the old speedrun mods it replaces
     },
     ModDef {
         id: "zmbots",
@@ -611,8 +611,10 @@ mod tests {
             assert!(readme(&http, MODS[0].repo).await.is_some_and(|r| r.contains("FuzMenu")));
         });
         // both are installed now: installing Livesplit BO7 last must remove FuzMenu
+        fs::create_dir_all(k.join("mods").join("livesplit_bo7")).unwrap(); // the old 1.x folder must go too
         remove_conflicts(&k, &MODS[1]).unwrap();
-        assert!(!k.join("mods").join("fuzmenu").exists() && k.join("mods").join("livesplit_bo7").exists());
+        assert!(!k.join("mods").join("livesplit_bo7").exists());
+        assert!(!k.join("mods").join("fuzmenu").exists() && k.join("mods").join("redje_livesplit_bo7").exists());
         assert!(!k.join(".fuzmods").exists());
         let _ = rt;
         fs::remove_dir_all(&k).unwrap();
